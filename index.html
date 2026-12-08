@@ -222,6 +222,19 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 18px var(--mono);color:var(--acc)}
 details[open] summary::after{content:"-"}
 details p{margin:10px 0 0;color:var(--mute);max-width:70ch;font-size:15px}
+details.more{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 16px}
+details.more:last-of-type{border-bottom:1px solid var(--line)}
+details.more>summary{padding:14px 0;font-size:15px}
+details.more>.more-body{padding:0 0 16px}
+details.more .fix{margin-top:0;border:0;border-left:3px solid var(--acc);border-radius:0;padding:4px 0 4px 14px;background:transparent}
+.core-keys{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-bottom:4px}
+@media (max-width:860px){.core-keys{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.core-keys{grid-template-columns:1fr}}
+.core-key{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
+.core-key span{color:var(--mute)}
+.core-key kbd{flex:none}
+.nojs-demo{max-width:var(--max);margin:12px auto 0;padding:0 var(--gut)}
+.nojs-demo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 
 footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between}
@@ -246,12 +259,12 @@ footer a,.note a{display:inline-block;padding:4px 0}
     </a>
     <nav aria-label="Main">
       <ul>
-        <li class="opt"><a href="#why">Idea</a></li>
+        <li class="opt"><a href="#why">Why a strip</a></li>
         <li><a href="#install">Install</a></li>
-        <li class="opt"><a href="#keys">Keys</a></li>
+        <li class="opt"><a href="#keys">Shortcuts</a></li>
         <li class="opt"><a href="#cli">CLI</a></li>
         <li class="opt"><a href="#speed">Speed</a></li>
-        <li><a class="gh" href="https://1yc.dev/spool">Buy</a></li>
+        <li><a class="gh" href="https://1yc.dev/spool">Buy (EUR 0.99)</a></li>
       </ul>
     </nav>
   </div>
@@ -266,7 +279,7 @@ footer a,.note a{display:inline-block;padding:4px 0}
       <div class="hero-row">
         <div class="cta">
           <a class="btn primary" href="https://1yc.dev/spool">Buy Spool, EUR 0.99</a>
-          <a class="btn" href="#install">How to install</a>
+          <a class="btn" href="#install">Install in 4 steps</a>
         </div>
         <ul class="chips" aria-label="Facts">
           <li>EUR 0.99, one time</li>
@@ -297,6 +310,12 @@ footer a,.note a{display:inline-block;padding:4px 0}
       <div class="frl" id="frl">your display</div>
       <div class="fr" id="fr"></div>
     </div>
+    <noscript>
+      <div class="nojs-demo">
+        <img src="strip.svg" width="700" height="280" alt="Five windows on a strip. Focus moves right and a new window opens without shrinking the others.">
+        <p class="hint">JavaScript is off. Turn it on to move and resize windows in the interactive strip above.</p>
+      </div>
+    </noscript>
     <div class="panel">
       <div class="mmwrap">
         <div class="mmlab">minimap</div>
@@ -330,6 +349,7 @@ footer a,.note a{display:inline-block;padding:4px 0}
         <button class="btn" id="cmpDel" type="button">Close a window</button>
         <p class="cmp-note" id="cmpNote" role="status" aria-live="polite"></p>
       </div>
+      <noscript><p class="note">JavaScript is off. The diagram below shows the strip without shrinking other windows.</p></noscript>
       <div class="fig">
         <figure>
           <img src="strip.svg" width="700" height="280" alt="Animation of the strip. Focus moves right. A new window opens to the right of the focused one. The other windows keep their width.">
@@ -361,10 +381,15 @@ footer a,.note a{display:inline-block;padding:4px 0}
           <li><strong>Grant Accessibility</strong> in System Settings &gt; Privacy &amp; Security &gt; Accessibility. It is the only permission Spool needs.</li>
         </ol>
       </div>
-      <div class="fix" id="sign">
-        <p><strong>Updates.</strong> Spool updates itself with Sparkle: <strong>Check for Updates…</strong> in the menu bar menu, or automatically every 24 hours. Every release is signed by the same Apple team, so macOS keeps the Accessibility permission after each update.</p>
-        <p><strong>The spool tool.</strong> The app includes the <code>spool</code> CLI. To use it in a terminal, link it once: <code>ln -sf /Applications/Spool.app/Contents/Helpers/spool ~/.local/bin/spool</code>.</p>
-      </div>
+      <details class="more" id="sign">
+        <summary>Updates and the spool CLI link</summary>
+        <div class="more-body">
+          <div class="fix">
+            <p><strong>Updates.</strong> Spool updates itself with Sparkle: <strong>Check for Updates…</strong> in the menu bar menu, or automatically every 24 hours. Every release is signed by the same Apple team, so macOS keeps the Accessibility permission after each update.</p>
+            <p><strong>The spool tool.</strong> The app includes the <code>spool</code> CLI. To use it in a terminal, link it once: <code>ln -sf /Applications/Spool.app/Contents/Helpers/spool ~/.local/bin/spool</code>.</p>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -373,34 +398,47 @@ footer a,.note a{display:inline-block;padding:4px 0}
       <p class="tag">Shortcuts</p>
       <h2 id="keys-h">Control and Option. Plain Option stays free.</h2>
       <p class="sub">All default shortcuts use <kbd>⌃⌥</kbd>, so Option still types accented characters. Shift means move. Command means to the end.</p>
-      <div class="keys">
-        <div class="card"><h3>Focus</h3><dl>
-          <div class="row2"><dt>Left</dt><dd><kbd>⌃⌥H</kbd> <kbd>⌃⌥←</kbd></dd></div>
-          <div class="row2"><dt>Right</dt><dd><kbd>⌃⌥L</kbd> <kbd>⌃⌥→</kbd></dd></div>
-          <div class="row2"><dt>Up in stack</dt><dd><kbd>⌃⌥K</kbd> <kbd>⌃⌥↑</kbd></dd></div>
-          <div class="row2"><dt>Down in stack</dt><dd><kbd>⌃⌥J</kbd> <kbd>⌃⌥↓</kbd></dd></div>
-          <div class="row2"><dt>First / last</dt><dd><kbd>⌃⌥⌘←</kbd> <kbd>⌃⌥⌘→</kbd></dd></div>
-          <div class="row2"><dt>Place 1 to 8</dt><dd><kbd>⌃⌥1</kbd> to <kbd>⌃⌥8</kbd></dd></div>
-          <div class="row2"><dt>Last place</dt><dd><kbd>⌃⌥9</kbd></dd></div>
-        </dl></div>
-        <div class="card"><h3>Move</h3><dl>
-          <div class="row2"><dt>Column left</dt><dd><kbd>⌃⌥⇧H</kbd></dd></div>
-          <div class="row2"><dt>Column right</dt><dd><kbd>⌃⌥⇧L</kbd></dd></div>
-          <div class="row2"><dt>Window up in stack</dt><dd><kbd>⌃⌥⇧K</kbd></dd></div>
-          <div class="row2"><dt>Window down in stack</dt><dd><kbd>⌃⌥⇧J</kbd></dd></div>
-          <div class="row2"><dt>To first place</dt><dd><kbd>⌃⌥⇧⌘←</kbd></dd></div>
-          <div class="row2"><dt>To last place</dt><dd><kbd>⌃⌥⇧⌘→</kbd></dd></div>
-        </dl></div>
-        <div class="card"><h3>Width and stacks</h3><dl>
-          <div class="row2"><dt>Cycle preset widths</dt><dd><kbd>⌃⌥R</kbd></dd></div>
-          <div class="row2"><dt>Full width</dt><dd><kbd>⌃⌥F</kbd></dd></div>
-          <div class="row2"><dt>Wider / narrower</dt><dd><kbd>⌃⌥=</kbd> <kbd>⌃⌥-</kbd></dd></div>
-          <div class="row2"><dt>Center column</dt><dd><kbd>⌃⌥C</kbd></dd></div>
-          <div class="row2"><dt>Stack into left / right</dt><dd><kbd>⌃⌥[</kbd> <kbd>⌃⌥]</kbd></dd></div>
-          <div class="row2"><dt>Tabbed column</dt><dd><kbd>⌃⌥⇧T</kbd></dd></div>
-          <div class="row2"><dt>Start / stop</dt><dd><kbd>⌃⌥Q</kbd></dd></div>
-        </dl></div>
+      <div class="core-keys" aria-label="Core shortcuts">
+        <div class="core-key"><span>Focus left / right</span><span><kbd>⌃⌥H</kbd> <kbd>⌃⌥L</kbd></span></div>
+        <div class="core-key"><span>Move column</span><span><kbd>⌃⌥⇧H</kbd> <kbd>⌃⌥⇧L</kbd></span></div>
+        <div class="core-key"><span>Cycle width</span><kbd>⌃⌥R</kbd></div>
+        <div class="core-key"><span>Full width</span><kbd>⌃⌥F</kbd></div>
+        <div class="core-key"><span>Stack left / right</span><span><kbd>⌃⌥[</kbd> <kbd>⌃⌥]</kbd></span></div>
+        <div class="core-key"><span>Center column</span><kbd>⌃⌥C</kbd></div>
       </div>
+      <details class="more">
+        <summary>Show all 20 default shortcuts</summary>
+        <div class="more-body">
+          <div class="keys">
+            <div class="card"><h3>Focus</h3><dl>
+              <div class="row2"><dt>Left</dt><dd><kbd>⌃⌥H</kbd> <kbd>⌃⌥←</kbd></dd></div>
+              <div class="row2"><dt>Right</dt><dd><kbd>⌃⌥L</kbd> <kbd>⌃⌥→</kbd></dd></div>
+              <div class="row2"><dt>Up in stack</dt><dd><kbd>⌃⌥K</kbd> <kbd>⌃⌥↑</kbd></dd></div>
+              <div class="row2"><dt>Down in stack</dt><dd><kbd>⌃⌥J</kbd> <kbd>⌃⌥↓</kbd></dd></div>
+              <div class="row2"><dt>First / last</dt><dd><kbd>⌃⌥⌘←</kbd> <kbd>⌃⌥⌘→</kbd></dd></div>
+              <div class="row2"><dt>Place 1 to 8</dt><dd><kbd>⌃⌥1</kbd> to <kbd>⌃⌥8</kbd></dd></div>
+              <div class="row2"><dt>Last place</dt><dd><kbd>⌃⌥9</kbd></dd></div>
+            </dl></div>
+            <div class="card"><h3>Move</h3><dl>
+              <div class="row2"><dt>Column left</dt><dd><kbd>⌃⌥⇧H</kbd></dd></div>
+              <div class="row2"><dt>Column right</dt><dd><kbd>⌃⌥⇧L</kbd></dd></div>
+              <div class="row2"><dt>Window up in stack</dt><dd><kbd>⌃⌥⇧K</kbd></dd></div>
+              <div class="row2"><dt>Window down in stack</dt><dd><kbd>⌃⌥⇧J</kbd></dd></div>
+              <div class="row2"><dt>To first place</dt><dd><kbd>⌃⌥⇧⌘←</kbd></dd></div>
+              <div class="row2"><dt>To last place</dt><dd><kbd>⌃⌥⇧⌘→</kbd></dd></div>
+            </dl></div>
+            <div class="card"><h3>Width and stacks</h3><dl>
+              <div class="row2"><dt>Cycle preset widths</dt><dd><kbd>⌃⌥R</kbd></dd></div>
+              <div class="row2"><dt>Full width</dt><dd><kbd>⌃⌥F</kbd></dd></div>
+              <div class="row2"><dt>Wider / narrower</dt><dd><kbd>⌃⌥=</kbd> <kbd>⌃⌥-</kbd></dd></div>
+              <div class="row2"><dt>Center column</dt><dd><kbd>⌃⌥C</kbd></dd></div>
+              <div class="row2"><dt>Stack into left / right</dt><dd><kbd>⌃⌥[</kbd> <kbd>⌃⌥]</kbd></dd></div>
+              <div class="row2"><dt>Tabbed column</dt><dd><kbd>⌃⌥⇧T</kbd></dd></div>
+              <div class="row2"><dt>Start / stop</dt><dd><kbd>⌃⌥Q</kbd></dd></div>
+            </dl></div>
+          </div>
+        </div>
+      </details>
       <p class="note">Trackpad: swipe left or right with 4 fingers, or with 3 when you choose that in Settings. Lift with speed to fling. The strip stops on a column edge. Every shortcut can be changed in Settings &gt; Shortcuts.</p>
     </div>
   </section>
@@ -460,19 +498,26 @@ Display: Built-in Retina Display (on, space 5)
       <ul class="feat" style="margin-top:22px">
         <li>Endless horizontal strip per display and per Space</li>
         <li>Spring animations that follow a new key press at once</li>
-        <li>Minimap of the strip when the view moves</li>
         <li>Stacks and tabbed columns</li>
         <li>Preset widths, full width, wider and narrower</li>
-        <li>Center the focused column: never, on overflow, always</li>
         <li>Trackpad swipe with 3 or 4 fingers, with fling and snap</li>
-        <li>Drag a window to a new place; resize from an edge sets the width</li>
         <li>Multi-monitor, one strip each</li>
-        <li>Per-app rules: tile, float, fixed place</li>
-        <li>Focus border and dimming of other windows</li>
-        <li>Launch at login; the strips come back after a restart</li>
-        <li>Every shortcut can be changed</li>
-        <li>Local metrics and <code>spool report</code></li>
       </ul>
+      <details class="more">
+        <summary>8 more features: minimap, per-app rules, launch at login, local metrics</summary>
+        <div class="more-body">
+          <ul class="feat">
+            <li>Minimap of the strip when the view moves</li>
+            <li>Center the focused column: never, on overflow, always</li>
+            <li>Drag a window to a new place; resize from an edge sets the width</li>
+            <li>Per-app rules: tile, float, fixed place</li>
+            <li>Focus border and dimming of other windows</li>
+            <li>Launch at login; the strips come back after a restart</li>
+            <li>Every shortcut can be changed</li>
+            <li>Local metrics and <code>spool report</code></li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -518,9 +563,9 @@ Display: Built-in Retina Display (on, space 5)
   <div class="wrap">
     <p><strong style="color:var(--ink)">spool</strong><br>A scrolling window manager for macOS. EUR 0.99, one time.</p>
     <ul>
-      <li><a href="https://1yc.dev/spool">Buy Spool</a></li>
-      <li><a href="https://1yc.dev/spool/restore">Lost your key?</a></li>
-      <li><a href="https://github.com/fskroes/spool-releases/releases">Releases</a></li>
+      <li><a href="https://1yc.dev/spool">Buy Spool (EUR 0.99)</a></li>
+      <li><a href="https://1yc.dev/spool/restore">Resend license key</a></li>
+      <li><a href="https://github.com/fskroes/spool-releases/releases">All versions and checksums</a></li>
     </ul>
   </div>
 </footer>
